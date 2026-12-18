@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkportal=globalThis.webpackChunkportal||[]).push([[3490],{3490:(a,e,l)=>{l.d(e,{createInfoServices:()=>r.v});var r=l(91885);l(87960)}}]);
