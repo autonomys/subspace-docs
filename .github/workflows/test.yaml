@@ -10,21 +10,8 @@ on:
       - main
 
 jobs:
-  setup:
-    name: Install Dependencies
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.14.0'
-          cache: 'yarn'
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
-
   build-website:
     name: Test Build Website
-    needs: setup
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6

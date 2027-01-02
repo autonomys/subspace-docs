@@ -6,6 +6,11 @@ on:
     branches:
       - main
 
+# One deploy at a time. While one is running, only the newest waiting run is kept.
+concurrency:
+  group: deploy-website
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     name: Build, Sync Localization, and Deploy Website
