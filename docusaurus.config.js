@@ -33,6 +33,22 @@ const config = {
   onBrokenMarkdownLinks: 'warn',
   favicon: 'img/favicon.ico',
 
+  future: {
+    v4: {
+      removeLegacyPostBuildHeadAttribute: true, // Required by ssgWorkerThreads
+    },
+    experimental_faster: {
+      swcJsLoader: true,
+      swcJsMinimizer: true,
+      swcHtmlMinimizer: false, // Logs an error for every invalid <p> nesting in the docs and saves only about 0.2s per locale
+      lightningCssMinimizer: true,
+      mdxCrossCompilerCache: true,
+      rspackBundler: true,
+      rspackPersistentCache: false, // Deploys must not reuse an old node_modules/.cache
+      ssgWorkerThreads: true,
+    },
+  },
+
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
   organizationName: 'subspace', // Usually your GitHub org/user name.
